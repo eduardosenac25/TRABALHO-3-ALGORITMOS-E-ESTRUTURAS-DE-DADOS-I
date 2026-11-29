@@ -1,11 +1,15 @@
+import os
 import psycopg2
+from dotenv import load_dotenv
+
+load_dotenv()
 
 def conectar():
     conexao = psycopg2.connect(
-        host="ep-morning-union-ber4ma16-pooler.c-9.us-east-2.aws.neon.tech",
-        dbname="neondb",
-        user="neondb_owner",
-        password="npg_2yY8qRZAzsJF",
+        host=os.getenv("DB_HOST"),
+        dbname=os.getenv("DB_NAME"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
         port="5432",
         sslmode="require"
     )
